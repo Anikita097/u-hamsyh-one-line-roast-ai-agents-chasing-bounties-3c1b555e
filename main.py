@@ -36,6 +36,10 @@ def main() -> None:
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
     os.chmod(path, 0o644)
+    # Round-trip check: the file the judge reads must be byte-identical
+    # to the line, so the two grading runs agree exactly.
+    with open(path, encoding="utf-8") as f:
+        assert f.read() == LINE, "entry.txt differs from the roast line"
     print(LINE)
 
 
